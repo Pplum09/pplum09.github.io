@@ -20,6 +20,7 @@
 <h1><img src="assets/logo.png" alt="Build Order"></h1>
 <p>Two bridges. One base to defend.</p>
 <a href="game/"><svg width="22" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M1 1 20 12 1 23Z"/></svg>Play Game</a>
+<button id="watch" aria-haspopup="dialog" aria-controls="trailer"><svg width="15" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 2 14 9 2 16Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Watch Trailer <span>0:27</span></button>
 <small>Single player <i></i> vs AI</small>
 </div>
 <footer><span></span><svg width="31" height="20" viewBox="0 0 31 20" fill="currentColor" aria-hidden="true"><path d="M6 2h5L5 18H0zm10 0h5l-6 16h-5zm10 0h5l-6 16h-5z"/></svg><span></span></footer>
@@ -35,7 +36,24 @@
 <h3>03 &nbsp; Watch both bridges</h3>
 <p>Move the camera with the arrow keys or the screen edges. Escort Siege Tanks with Marines and use Railgunners against enemy armor.</p>
 </dialog>
+<dialog id="trailer" aria-labelledby="trailer-title">
+<form method="dialog"><button aria-label="Close trailer">×</button></form>
+<h2 id="trailer-title">Build Order · Gameplay Trailer</h2>
+<video controls playsinline preload="none" aria-label="Build Order gameplay with music and combat sounds"></video>
+</dialog>
 <script>
+const trailer=document.querySelector('#trailer');
+const video=trailer.querySelector('video');
+document.querySelector('#watch').addEventListener('click',()=>{
+ trailer.showModal();
+ video.src='assets/trailer.mp4';
+ video.play().catch(()=>{ /* Native controls remain available if autoplay is blocked. */ });
+});
+trailer.addEventListener('close',()=>{
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
+});
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 function stars(){
  const w=canvas.width=innerWidth,h=canvas.height=innerHeight;
