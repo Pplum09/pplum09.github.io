@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Order — Play in your browser</title>
+<meta name="description" content="Command a space station in a two-lane real-time strategy game. Train your forces and destroy the rival base. Play free in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="space" aria-hidden="true">
+<canvas></canvas><div class="planet"></div>
+<img class="blue" src="assets/blue.png" alt=""><img class="red" src="assets/red.png" alt="">
+<div class="shade"></div>
+</div>
+<header><span><svg viewBox="0 0 38 32" width="36" fill="currentColor" aria-hidden="true"><path d="M0 0h10l9 11 9-11h10L19 23zm0 14 19 14 19-14-6 12-13 6-13-6z"/></svg>BUILD ORDER</span>
+<button onclick="document.querySelector('dialog').showModal()"><b>?</b> How to play</button></header>
+<div class="center">
+<h1><img src="assets/logo.png" alt="Build Order"></h1>
+<p>Two bridges. One base to defend.</p>
+<a href="game/"><svg width="22" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M1 1 20 12 1 23Z"/></svg>Play Game</a>
+<small>Single player <i></i> vs AI</small>
+</div>
+<footer><span></span><svg width="31" height="20" viewBox="0 0 31 20" fill="currentColor" aria-hidden="true"><path d="M6 2h5L5 18H0zm10 0h5l-6 16h-5zm10 0h5l-6 16h-5z"/></svg><span></span></footer>
+</main>
+<dialog aria-labelledby="help">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="help">How to play</h2>
+<p>Destroy every enemy building before your rival destroys yours. Your troops move and fight automatically.</p>
+<h3>01 &nbsp; Build your base</h3>
+<p>Select the Command Center and press <kbd>B</kbd>. Place a Barracks near the bridge you want to attack. Add Mines for minerals and Supply Depots for more troops.</p>
+<h3>02 &nbsp; Train your army</h3>
+<p>Select a finished Barracks and press <kbd>M</kbd> to queue a Marine. Each order costs resources immediately. Mix in Medics to keep your front line alive.</p>
+<h3>03 &nbsp; Watch both bridges</h3>
+<p>Move the camera with the arrow keys or the screen edges. Escort Siege Tanks with Marines and use Railgunners against enemy armor.</p>
+</dialog>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+function stars(){
+ const w=canvas.width=innerWidth,h=canvas.height=innerHeight;
+ for(let i=0;i<w*h/1450;i++){
+  const x=Math.random()*w,y=Math.random()*h,r=Math.random()**6*1.5+.32;
+  ctx.fillStyle='rgba(217,238,255,'+(Math.random()*.72+.18)+')';
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  if(r>1.74){ctx.fillRect(x-5,y-.4,10,.8);ctx.fillRect(x-.4,y-5,.8,10)}
+ }
+}
+stars();addEventListener('resize',stars);
+</script>
+</body></html>
