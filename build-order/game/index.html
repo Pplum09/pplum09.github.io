@@ -28,18 +28,16 @@ a{color:#ffce64}p{max-width:80vw}
 <script>
 let loaded=false;
 window.buildOrderAnalytics={
- start(){
-  if(!loaded){
+ track(event,payload){
+  const data=JSON.parse(payload);
+  if(event==='game_start' && !loaded){
    loaded=true;
-   gtag('event','game_loaded');
+   gtag('event','game_loaded',{...data});
   }
-  gtag('event','game_start');
- },
- finish(result,duration_seconds){
-  gtag('event','game_end',{result,duration_seconds});
+  gtag('event',event,data);
  }
 };
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13956300,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13959752,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const panel=document.querySelector('section'), bar=document.querySelector('progress');
 function fail(error){
  panel.hidden=false;bar.hidden=true;
