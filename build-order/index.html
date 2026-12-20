@@ -6,6 +6,13 @@
 <title>Build Order — Play in your browser</title>
 <meta name="description" content="Command a space station in a two-lane real-time strategy game. Train your forces and destroy the rival base. Play free in your browser.">
 <link rel="stylesheet" href="style.css?v=3">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8E6SQD3BFC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8E6SQD3BFC');
+</script>
 </head>
 <body>
 <main>
@@ -19,7 +26,7 @@
 <div class="center">
 <h1><img src="assets/logo.png" alt="Build Order"></h1>
 <p>Two bridges. One base to defend.</p>
-<video autoplay muted playsinline loop controls poster="assets/preview.jpg" src="assets/trailer.mp4?v=3" aria-label="Build Order gameplay trailer"></video>
+<video autoplay muted playsinline controls poster="assets/preview.jpg" src="assets/trailer.mp4?v=3" aria-label="Build Order gameplay trailer"></video>
 <a href="game/"><svg width="22" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M1 1 20 12 1 23Z"/></svg>Play Game</a>
 <small>Single player <i></i> vs AI</small>
 </div>
@@ -37,6 +44,20 @@
 <p>Move the camera with the arrow keys or the screen edges. Escort Siege Tanks with Marines and use Railgunners against enemy armor.</p>
 </dialog>
 <script>
+const trailer=document.querySelector('video');
+trailer.addEventListener('playing',()=>gtag('event','trailer_start'),{once:true});
+let completed=false;
+trailer.addEventListener('ended',()=>{
+ if(!completed){
+  completed=true;
+  gtag('event','trailer_complete');
+ }
+ trailer.currentTime=0;
+ trailer.play().catch(()=>{});
+});
+document.querySelector('a[href="game/"]').addEventListener('click',()=>{
+ gtag('event','play_game_click');
+});
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 function stars(){
  const w=canvas.width=innerWidth,h=canvas.height=innerHeight;
