@@ -5,7 +5,8 @@
 <title>Build Order — Play</title>
 <style>
 body{margin:0;background:#04122b;color:white;font:16px system-ui;overflow:hidden}
-canvas{display:block;outline:none}
+canvas{position:fixed;inset:0;max-width:100vw;max-height:100dvh;display:block;outline:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{overscroll-behavior:none}
 section{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(#124175,#04122b 65%)}
 section[hidden],a[hidden]{display:none}
 img,progress{width:min(66vw,340px);margin:auto}progress{accent-color:#ffb430;margin-top:32px}
@@ -37,7 +38,8 @@ window.buildOrderAnalytics={
   gtag('event',event,data);
  }
 };
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16302124,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16299756,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+config.experimentalVK = navigator.maxTouchPoints > 0;
 const panel=document.querySelector('section'), bar=document.querySelector('progress');
 function fail(error){
  panel.hidden=false;bar.hidden=true;
